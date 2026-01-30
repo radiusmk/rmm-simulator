@@ -1,0 +1,84 @@
+# Template de Configuração YAML para Plugins
+# Use este arquivo como base para customizar comportamento de plugins
+
+# Configurações Gerais
+general:
+  verbose: true
+  debug: false
+  log_file: "rmm_blueteam.log"
+
+# Configurações específicas para cada plugin
+# Todos opcionais - valores padrão serão usados se não especificados
+
+teamviewer:
+  # Hosts para simular conexões
+  hosts:
+    - "secure.teamviewer.com:443"
+    - "router.teamviewer.com:443"
+  # Intervalo entre conexões (segundos)
+  connection_interval: 10
+  # Timeout para conexões
+  timeout: 5
+
+anydesk:
+  hosts:
+    - "relay.anydesk.com:7070"
+    - "discovery.anydesk.com:443"
+  connection_interval: 15
+  timeout: 3
+
+splashtop:
+  hosts:
+    - "secure.splashtopconnect.com:443"
+  connection_interval: 20
+  timeout: 5
+  # Simulação de streaming ativa
+  enable_streaming: true
+
+netsupport:
+  hosts:
+    - "gateway.netsupport.com:9000"
+    - "backup.netsupport.com:9001"
+  connection_interval: 25
+  timeout: 3
+
+getscreen:
+  hosts:
+    - "cloud.getscreen.me:443"
+    - "relay.getscreen.com:5800"
+  connection_interval: 5
+  timeout: 5
+  compression_enabled: true
+
+poison_ivy:
+  # C2 Servers (IPs/domínios)
+  c2_servers:
+    - "192.168.1.100:4444"
+    - "attacker.evil.com:8080"
+  # Habilitar injeção de processos
+  enable_injection: true
+  # Processos para injetar
+  injection_targets:
+    - "svchost.exe"
+    - "explorer.exe"
+  # Intervalo de dormência (segundos)
+  sleep_interval: 5
+  # Processos disfarçados para criar
+  spoofed_processes:
+    - "svchost.exe"
+    - "explorer.exe"
+
+njrat:
+  c2_servers:
+    - "192.168.1.50:5555"
+    - "c2.attacker.com:1337"
+  # Injeção em svchost
+  inject_svchost: true
+  # Enumeração de drives
+  enumerate_drives: true
+  # Intervalo de dormência (segundos)
+  sleep_interval: 7
+  # Simular capture de screenshot
+  enable_screenshot: true
+  # Simular keylogging
+  enable_keylog: true
